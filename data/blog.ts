@@ -1,0 +1,76 @@
+export const blogPosts = [
+  {
+    id: 1,
+    title: 'Understanding Diabetes: Prevention and Management',
+    excerpt: 'Learn about diabetes prevention, early signs, and effective management strategies for better health. Discover lifestyle changes that can make a significant difference.',
+    content: 'Diabetes is a chronic condition that affects millions of people worldwide. Early detection and proper management are crucial for maintaining a healthy life.',
+    date: 'July 15, 2025',
+    readTime: '5 min read',
+    category: 'Health Education',
+    author: 'Dr. Pratibha Pawal',
+    tags: ['Diabetes', 'Prevention', 'Health Management'],
+    featured: true,
+  },
+  {
+    id: 2,
+    title: '10 Essential Lab Tests Everyone Should Get',
+    excerpt: 'Discover the most important lab tests for maintaining optimal health and early disease detection. Know when and why these tests are recommended.',
+    content: 'Regular health screenings are vital for early disease detection and prevention. Here are the essential tests every adult should consider.',
+    date: 'July 12, 2025',
+    readTime: '7 min read',
+    category: 'Lab Testing',
+    author: 'Dr. Tukaram Aute',
+    tags: ['Lab Tests', 'Health Screening', 'Prevention'],
+    featured: true,
+  },
+  {
+    id: 3,
+    title: 'Heart Health: Simple Steps for a Stronger Heart',
+    excerpt: 'Practical tips for maintaining cardiovascular health through diet, exercise, and lifestyle changes. Small steps can lead to significant improvements.',
+    content: 'Your heart works tirelessly every day. Learn how to keep it healthy with simple, effective lifestyle changes.',
+    date: 'July 8, 2025',
+    readTime: '6 min read',
+    category: 'Cardiology',
+    author: 'Dr. Pratibha Pawal',
+    tags: ['Heart Health', 'Exercise', 'Diet'],
+    featured: false
+  },
+  {
+    id: 4,
+    title: 'Managing High Blood Pressure Naturally',
+    excerpt: 'Natural approaches to managing hypertension including dietary changes, stress reduction, and lifestyle modifications that really work.',
+    content: 'High blood pressure affects millions. Discover natural ways to manage it alongside medical treatment.',
+    date: 'July 5, 2025',
+    readTime: '8 min read',
+    category: 'Preventive Care',
+    author: 'Dr. Tukaram Aute',
+    tags: ['Blood Pressure', 'Natural Remedies', 'Lifestyle'],
+    featured: false
+  },
+  {
+    id: 5,
+    title: 'The Importance of Regular Health Checkups',
+    excerpt: 'Why regular health checkups are crucial for early detection and prevention of diseases. Learn what to expect during your visit.',
+    content: 'Prevention is better than cure. Regular checkups help detect health issues before they become serious problems.',
+    date: 'July 1, 2025',
+    readTime: '4 min read',
+    category: 'Health Education',
+    author: 'Dr. Pratibha Pawal',
+    tags: ['Health Checkups', 'Prevention', 'Healthcare'],
+    featured: false
+  },
+  {
+    id: 6,
+    title: 'Understanding Your Lab Report: A Complete Guide',
+    excerpt: 'Learn how to read and understand your lab test results. Know what the numbers mean and when to be concerned.',
+    content: 'Lab reports can be confusing. This guide helps you understand what your test results mean for your health.',
+    date: 'June 28, 2025',
+    readTime: '9 min read',
+    category: 'Lab Testing',
+    author: 'Ms. Sunita Sharma',
+    tags: ['Lab Reports', 'Health Education', 'Medical Tests'],
+    featured: false,
+  }
+];
+
+export const categories = ['All', 'Health Education', 'Lab Testing', 'Cardiology', 'Preventive Care'];

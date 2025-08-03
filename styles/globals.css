@@ -1,0 +1,450 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+.footer-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@tailwind utilities;
+
+.text-fluid {
+  font-size: clamp(1rem, 1.5vw + 0.5rem, 1.25rem);
+}
+
+/* Design System CSS Variables */
+@layer base {
+  :root {
+    /* Classic Color Palette (Light Mode) */
+    --color-primary: 24 38 70;      /* #182646 - Deep Navy */
+    --color-secondary: 210 180 140; /* #D2B48C - Tan */
+    --color-accent: 205 164 52;     /* #CDA434 - Gold */
+    --color-clinic-accent: 205 164 52; /* #CDA434 - Gold */
+    --color-neutral: 253 250 246;   /* #FDFBF6 - Soft Cream */
+    --color-text-primary: 24 38 70;  /* #182646 - Deep Navy */
+    --color-text-secondary: 88 93 105; /* #585D69 - Muted Navy */
+    --color-border: 221 221 221;    /* #DDDDDD - Light Grey */
+    --color-card-background: 255 255 255; /* #ffffff - White */
+
+    /* Shadows */
+    --shadow-soft: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+    --shadow-medium: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+    --shadow-large: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    
+    /* Border Radius */
+    --radius: 0.5rem; /* Default radius for components, equivalent to 8px */
+    --radius-sm: 0.25rem; /* 4px */
+    --radius-md: 0.375rem; /* 6px */
+    --radius-lg: 0.5rem; /* 8px */
+    --radius-xl: 0.75rem; /* 12px */
+    
+    /* Animation Durations */
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --duration-slow: 500ms;
+  }
+
+  .dark {
+    /* Classic Color Palette (Dark Mode) */
+    --color-primary: 210 180 140; /* #D2B48C - Tan */
+    --color-secondary: 205 164 52; /* #CDA434 - Gold */
+    --color-accent: 205 164 52;     /* #CDA434 - Gold */
+    --color-clinic-accent: 210 180 140; /* #D2B48C - Tan */
+    --color-neutral: 12 20 37;      /* #0C1425 - Dark Navy */
+    --color-text-primary: 253 250 246; /* #FDFBF6 - Soft Cream */
+    --color-text-secondary: 160 174 192; /* #A0AEC0 - Muted Cream */
+    --color-border: 42 56 82;       /* #2A3852 - Dark Navy Border */
+    --color-card-background: 24 38 70;  /* #182646 - Deep Navy */
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom global styles */
+body {
+  font-family: 'Lato', sans-serif;
+  color: rgb(var(--color-text-primary));
+  line-height: 1.6; /* Adjusted for better readability - leading-relaxed */
+  background-color: rgb(var(--color-neutral));
+  font-size: 16px; /* Base font size */
+}
+
+/* Typography Scale - Exact Specification */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Merriweather', serif;
+}
+
+h1 {
+  font-size: 3rem; /* 48px */
+  line-height: 3.5rem; /* 56px */
+  font-weight: 700; /* bold */
+}
+
+h2 {
+  font-size: 2.25rem; /* 36px */
+  line-height: 2.75rem; /* 44px */
+  font-weight: 700; /* bold */
+}
+
+h3 {
+  font-size: 1.75rem; /* 28px */
+  line-height: 2.25rem; /* 36px */
+  font-weight: 700;
+}
+
+h4 {
+  font-size: 1.5rem; /* 24px */
+  line-height: 2rem; /* 32px */
+  font-weight: 700;
+}
+
+h5 {
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.75rem; /* 28px */
+  font-weight: 600; /* Semi-bold */
+}
+
+h6 {
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 600; /* Semi-bold */
+}
+
+p, li, span {
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem; /* 16px */
+  line-height: 1.5; /* 24px - exact specification */
+  font-weight: 400; /* regular */
+}
+
+/* Focus States for Accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2 ring-accent transition-shadow duration-200;
+}
+
+/* Micro-interactions */
+.hover-scale {
+  @apply hover:scale-105 transition-transform duration-200;
+}
+
+.hover-elevate {
+  @apply hover:shadow-md transition-shadow duration-200;
+}
+
+.focus-visible-ring {
+  outline: 3px solid rgb(var(--color-accent)) !important;
+  outline-offset: 2px !important;
+}
+
+/* Animation Classes */
+.animate-fade-in {
+  animation: fade-in var(--duration-normal) ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up var(--duration-normal) ease-out;
+}
+
+.animate-scale {
+  animation: scale-up var(--duration-fast) ease-out;
+}
+
+.animate-hover-tilt {
+  animation: hover-tilt var(--duration-fast) ease-in-out;
+}
+
+.animate-photo-zoom {
+  animation: photo-zoom var(--duration-fast) ease-in-out;
+}
+
+.animate-card-flip {
+  animation: card-flip var(--duration-slow) ease-in-out;
+}
+
+.animate-lottie-checkmark {
+  animation: lottie-checkmark var(--duration-normal) ease-out;
+}
+
+.animate-elevate {
+  animation: elevate var(--duration-fast) ease-in-out forwards;
+}
+
+.animate-underline-grow {
+  animation: underline-grow var(--duration-fast) ease-out forwards;
+}
+
+.animate-parallax {
+  animation: parallax linear forwards;
+}
+
+/* 3D Animation Classes from GEMINI roadmap */
+.animate-card-hover-3d {
+  animation: card-hover-3d 0.3s ease-out forwards;
+}
+
+.animate-btn-3d-hover {
+  animation: btn-3d-hover 0.2s ease-out forwards;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+.animate-rotate-y-180 {
+  animation: rotate-y-180 0.6s ease-in-out;
+}
+
+.animate-perspective-tilt {
+  animation: perspective-tilt 0.3s ease-out forwards;
+}
+
+/* Custom dot for bullet lists */
+.list-dot-accent li::before {
+  content: "•";
+  color: rgb(var(--color-accent));
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+/* Container Max Width - Matches readme specification */
+.container {
+  max-width: 1280px; /* max-w-7xl */
+  margin: 0 auto;
+  padding: 0 1rem; /* px-4 */
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 1.5rem; /* sm:px-6 */
+  }
+}
+
+/* Spacing Scale Documentation (8pt base) */
+/* 
+  Tailwind mapping:
+  space-2 = 0.5rem = 8px
+  space-4 = 1rem = 16px  
+  space-8 = 2rem = 32px
+  space-16 = 4rem = 64px
+*/
+
+/* High Contrast Mode */
+.high-contrast {
+  --color-primary: 0 0 0;     /* Black */
+  --color-secondary: 255 255 255; /* White */
+  --color-accent: 255 255 0;   /* Yellow */
+  --color-neutral: 255 255 255; /* White */
+  --color-text-primary: 0 0 0; /* Black */
+  --color-text-secondary: 0 0 0; /* Black */
+  --color-border: 0 0 0; /* Black */
+  --color-card-background: 255 255 255; /* White */
+}
+
+.high-contrast * {
+  background-color: white !important;
+  color: black !important;
+  border-color: black !important;
+}
+
+.high-contrast .bg-primary {
+  background-color: black !important;
+  color: white !important;
+}
+
+.high-contrast .bg-accent {
+  background-color: yellow !important;
+  color: black !important;
+}
+
+/* Font Size Controls */
+.font-size-small {
+  font-size: 14px;
+}
+
+.font-size-small h1 { font-size: 2rem; }
+.font-size-small h2 { font-size: 1.75rem; }
+.font-size-small h3 { font-size: 1.5rem; }
+.font-size-small h4 { font-size: 1.25rem; }
+.font-size-small h5 { font-size: 1.125rem; }
+.font-size-small h6 { font-size: 1rem; }
+.font-size-small p, .font-size-small li, .font-size-small span { font-size: 0.875rem; }
+
+.font-size-normal {
+  font-size: 16px;
+}
+
+.font-size-large {
+  font-size: 18px;
+}
+
+.font-size-large h1 { font-size: 4rem; }
+.font_size-large h2 { font-size: 3rem; }
+.font-size-large h3 { font-size: 2.5rem; }
+.font-size-large h4 { font-size: 2rem; }
+.font-size-large h5 { font-size: 1.75rem; }
+.font-size-large h6 { font-size: 1.5rem; }
+.font-size-large p, .font-size-large li, .font-size-large span { font-size: 1.25rem; }
+
+/* Screen Reader Only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus Visible Enhancement */
+.focus-visible:focus-visible {
+  outline: 3px solid rgb(var(--color-accent));
+  outline-offset: 2px;
+}
+
+/* Keyframes */
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-up {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes elevate {
+  0% { box-shadow: var(--shadow-soft); }
+  100% { box-shadow: var(--shadow-medium); }
+}
+
+/* Responsive Typography for Mobile */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.25rem; /* 36px */
+    line-height: 2.75rem; /* 44px */
+  }
+  h2 {
+    font-size: 1.875rem; /* 30px */
+    line-height: 2.375rem; /* 38px */
+  }
+  h3 {
+    font-size: 1.5rem; /* 24px */
+    line-height: 2rem; /* 32px */
+  }
+  h4 {
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.75rem; /* 28px */
+  }
+  h5 {
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.625rem; /* 26px */
+  }
+  h6 {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.25rem; /* 20px */
+  }
+  p, li, span {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.4; /* 22.4px */
+  }
+}
+
+/* 3D Utility Classes from GEMINI roadmap */
+@layer components {
+  /* 3D Card Hover Effect */
+  .card-3d {
+    @apply bg-white rounded-2xl shadow-lg p-6 transition-transform duration-300;
+    transform-style: preserve-3d;
+  }
+  
+  .card-3d:hover {
+    @apply scale-[1.03];
+    transform: scale(1.03) rotate(-1deg);
+  }
+  
+  /* 3D Button */
+  .btn-3d {
+    @apply bg-primary text-white rounded-xl px-6 py-3 transform transition-all duration-200;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  
+  .btn-3d:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  
+  /* Floating Action Button */
+  .fab-3d {
+    @apply fixed bottom-6 right-6 btn-3d animate-float-gentle;
+  }
+  
+  /* 3D Profile Card */
+  .profile-card-3d {
+    @apply transform transition-transform duration-500;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+  }
+  
+  .profile-card-3d:hover {
+    transform: rotateY(180deg);
+  }
+  
+  .profile-card-front,
+  .profile-card-back {
+    @apply absolute inset-0 w-full h-full backface-hidden;
+  }
+  
+  .profile-card-back {
+    transform: rotateY(180deg);
+  }
+  
+  /* 3D Perspective Utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  
+  /* 3D Medical Theme Specific */
+  .medical-card-3d {
+    @apply card-3d;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  }
+  
+  .medical-card-3d:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    @apply text-white;
+  }
+  
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    .card-3d:hover,
+    .btn-3d:hover,
+    .profile-card-3d:hover,
+    .animate-float-gentle,
+    .animate-card-hover-3d,
+    .animate-btn-3d-hover,
+    .animate-perspective-tilt {
+      transform: none !important;
+      animation: none !important;
+    }
+  }
+}
